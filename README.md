@@ -1,25 +1,18 @@
-# Express.js ES6 Mongoose Passport boilerplate
+# Dynamaps
 
-A HTTP server (back end only) with DB support & auth features 
+A platform for managing KML info
 
 ## Main Features
-- es6
-- express
-- mongoose
-- passport
-- validator
-
-## Dependencies
-- Node.js
-- npm OR yarn
-- MongoDB
+- Auth
+- Custom KML dashboard
+- Billing
 
 ## Install
 ```sh
 $ yarn install
 ```
 
-## Launch
+## Development
 ```sh
 $ yarn run dev
 ```
