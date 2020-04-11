@@ -1,5 +1,0 @@
-{
-  "dbUri": "mongodb://localhost/dynamaps",
-  "jwtSecret": "A082935459fjonp",
-  "mapKey": "AIzaSyD1JuyxABGBOiJiTe7u41IBlHuoaneUxI0"
-}

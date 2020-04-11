@@ -9,8 +9,8 @@ import path from 'path';
 import routes from './routes/index';
 import config from './config';
 import connect from './models';
-import getLocalSignupStrategy from './passport/localSignup';
-import getLocalLoginStrategy from './passport/localLogin';
+import getLocalSignupStrategy from './utils/passport/localSignup';
+import getLocalLoginStrategy from './utils/passport/localLogin';
 
 connect(config.dbUri);
 

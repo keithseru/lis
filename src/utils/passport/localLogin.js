@@ -1,7 +1,7 @@
 import { sign } from 'jsonwebtoken';
 import { Strategy as PassportLocalStrategy } from 'passport-local';
 
-import { jwtSecret } from '../config';
+import { jwtSecret } from '../../config';
 
 const getStrategy = (User) => new PassportLocalStrategy({
   usernameField: 'email',
