@@ -1,0 +1,37 @@
+<%- include('templates/header') -%>
+<div class="row">
+    <div class="col-md-2">
+        <div class="capture" id="capture"></div>
+    </div>
+    <div class="col-md-10">
+        <div class="map" id="map"></div>
+    </div>
+</div>
+
+<script>
+    let map;
+    //const src = 'https://developers.google.com/maps/documentation/javascript/examples/kml/westcampus.kml';
+    const src = 'https://app.fundi.dev/static/sample.kml'
+    function initMap() {
+        map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 2,
+            mapTypeId: 'terrain'
+        });
+
+        const kmlLayer = new google.maps.KmlLayer(src, {
+            suppressInfoWindows: true,
+            preserveViewport: false,
+            map: map
+        });
+        kmlLayer.addListener('click', function(event) {
+            console.log(event);
+            let content = event.featureData.infoWindowHtml;
+            const testimonial = document.getElementById('capture');
+            testimonial.innerHTML = content;
+        });
+    }
+</script>
+<script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=<%= mapKey %> &callback=initMap">
+    </script>
+<%- include('templates/footer') -%>
