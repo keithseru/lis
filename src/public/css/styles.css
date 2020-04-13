@@ -2,9 +2,17 @@
     height: calc(100vh - 106px);
     position: relative;
 }
-.map {
-    height: calc(100vh - 106px);
+
+.map, .capture {
+    height: calc(100vh - 136px);
+    margin-top: 15px;
+    margin-bottom: 15px;
     position: relative;
+    border-radius: 4px;
+}
+
+.capture {
+    background-color: #f7f7f7;
 }
 
 footer {

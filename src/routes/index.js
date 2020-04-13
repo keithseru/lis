@@ -2,12 +2,12 @@ import express from 'express';
 
 import authRoutes from './auth';
 import authCheckMiddleware from '../middleware/authCheck';
-import { mapKey } from '../config'
+import config from '../config';
 
 const router = express.Router();
 
 router.get('/', (req, res) => {
-    res.render('home', { title: 'Home', mapKey })
+    res.render('home', { title: 'Home', mapKey: config.mapKey })
 });
 
 router.use('/api', authCheckMiddleware);
