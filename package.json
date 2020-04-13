@@ -1,7 +1,7 @@
 {
-  "name": "express-passport-boilerplate",
+  "name": "dynamaps",
   "version": "1.0.0",
-  "description": "Express Passport boilerplate",
+  "description": "Dynamic KML management platform",
   "keywords": [
     "express",
     "passport",
@@ -18,7 +18,8 @@
     "node": ">=6.5"
   },
   "scripts": {
-    "start": "babel-node --use_strict ./src/index.js",
+    "start": "npm run build && node ./lib/index.js",
+    "build": "babel src -d lib --copy-files",
     "dev": "nodemon --exec babel-node --use_strict ./src/index.js"
   },
   "author": "Alex Elgin <sascha.elgin@gmail.com>",
@@ -42,6 +43,7 @@
     "@babel/core": "^7.9.0",
     "@babel/node": "^7.8.7",
     "@babel/preset-env": "^7.9.5",
+    "core-js": "^3.6.5",
     "nodemon": "^2.0.3"
   }
 }
