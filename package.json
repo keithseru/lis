@@ -18,7 +18,7 @@
     "node": ">=6.5"
   },
   "scripts": {
-    "start": "npm run build && node ./lib/index.js",
+    "start": "node ./lib/index.js",
     "build": "babel src -d lib --copy-files",
     "dev": "nodemon --exec babel-node --use_strict ./src/index.js"
   },
