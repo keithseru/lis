@@ -3,7 +3,12 @@ import mongoose from 'mongoose';
 import UserSchema from './schemas/user';
 
 const connect = (uri) => {
-  mongoose.connect(uri, {useMongoClient: true});
+  mongoose.connect(uri, {
+    keepAlive: 1,
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+    useFindAndModify: false,
+  });
   mongoose.Promise = global.Promise;
 
   mongoose.connection.on('error', (err) => {
