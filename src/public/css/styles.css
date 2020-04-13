@@ -1,5 +1,4 @@
 .main-content {
-    height: calc(100vh - 106px);
     position: relative;
 }
 
@@ -17,5 +16,7 @@
 
 footer {
     height: 50px;
-    background-color: #dddddd;
+    padding-top: 15px;
+    background-color: #f7f7f7;
+    border-top: solid 1px #dddddd;
 }
