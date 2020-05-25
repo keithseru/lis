@@ -1,16 +1,15 @@
 import express from 'express';
+import passport from 'passport';
 
 import authRoutes from './auth';
-import authCheckMiddleware from '../middleware/authCheck';
 import config from '../config';
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
-    res.render('home', { title: 'Home', mapKey: config.mapKey })
+router.get('/', passport.authenticate('local', { failureRedirect: '/auth/login' }), (req, res) => {
+    res.render('home', { title: 'Home', user : req.user, mapKey: config.mapKey })
 });
 
-router.use('/api', authCheckMiddleware);
 router.use('/auth', authRoutes);
 
 router.use((req, res, next) => {

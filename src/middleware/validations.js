@@ -7,7 +7,7 @@ import { isEmail } from 'validator';
  * @returns {object} The result of validation. Object contains a boolean validation result,
  *                   errors tips, and a global message for the whole form.
  */
-exports.validateSignUpForm = (payload) => {
+export const validateSignUpForm = (payload) => {
     const errors = validateEmail(payload);
 
     if (!payload || (typeof payload.name !== 'string') || !/^[a-zA-Z]+([\-\s]?[a-zA-Z]+)*$/.test(payload.name.trim())) {
@@ -32,7 +32,7 @@ exports.validateSignUpForm = (payload) => {
    * @returns {object} The result of validation. Object contains a boolean validation result,
    *                   errors tips, and a global message for the whole form.
    */
-exports.validateSignInForm = (payload) => {
+export const validateSignInForm = (payload) => {
     const errors = validateEmail(payload);
 
     if (!payload || typeof payload.password !== 'string' || payload.password.trim().length === 0) {
@@ -44,7 +44,7 @@ exports.validateSignInForm = (payload) => {
     return errors;
 }
   
-exports.validateEmail = (payload) => {
+export const validateEmail = (payload) => {
     const errors = {};
 
     if (!payload || typeof payload.email !== 'string' || !isEmail(payload.email.trim())) {

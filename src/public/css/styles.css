@@ -1,3 +1,9 @@
+nav.custom {
+    /* padding-top: 1.2rem; */
+    /* padding-bottom: 1.1rem; */
+    background-color: #f2f2f2!important;
+}
+
 .main-content {
     position: relative;
 }
@@ -14,9 +20,69 @@
     background-color: #f7f7f7;
 }
 
+.login-container {
+    padding: 50px 100px;
+}
+
+.login-container h1 {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 1.5rem;
+}
+
+.login-container .form-control {
+    background-color: #e6e6e6;
+}
+
+.social-login {
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.social-login a {
+    color: #333333;
+    border: solid 1px #333333;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: inline-block;
+    padding-top: 5px;
+}
+
+.login-jumbo {
+    height: 86vh;
+    /* background-color: darkblue; */
+    /* margin-left: -15px; */
+    background-image: url(../img/background.svg);
+    background-position: top left;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.error-content h1 {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.error-content .splash {
+    background-image: url(../img/404.svg);
+    background-position: top left;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    height: calc(100vh - 200px);
+}
+
 footer {
     height: 50px;
     padding-top: 15px;
     background-color: #f7f7f7;
     border-top: solid 1px #dddddd;
+}
+
+@media screen and (max-width: 600px) {
+    .login-container {
+        padding: 50px 40px;
+    }
 }

@@ -1,7 +1,5 @@
 import mongoose from 'mongoose';
 
-import UserSchema from './schemas/user';
-
 const connect = (uri) => {
   mongoose.connect(uri, {
     keepAlive: 1,
@@ -15,8 +13,6 @@ const connect = (uri) => {
     console.error(`Mongoose connection error: ${err}`);
     process.exit(1);
   });
-
-  mongoose.model('User', UserSchema);
 };
 
 export default connect;

@@ -1,63 +1,51 @@
 import { Router } from 'express';
 import passport from 'passport';
-
-import { validateSignInForm, validateSignUpForm } from '../middleware/validations'
+import User from '../models/user';
 
 const router = new Router();
 
 router.get('/register', (req, res, next) => {
-  res.render('register', { title: 'Register' });
+  res.render('register', { title : 'Register', error : req.flash('error') });
 });
 
 router.post('/register', (req, res, next) => {
-  const validationErrors = validateSignUpForm(req.body);
 
-  if (Object.keys(validationErrors).length > 0) {
-    return res.json({ errors: validationErrors });
-  }
-
-  return passport.authenticate('local-signup', (err) => {
+  User.register(new User({
+    name : req.body.name,
+    phone : req.body.phone,
+    email : req.body.email }), req.body.password, function(err, account) {
     if (err) {
-      const { field, code } = err.name === 'MongoError' && err.code === 11000
-          ? { field: 'email', code: 'DUPLICATED_EMAIL' }
-          : { field: '', code: 'FORM_SUBMISSION_FAILED' };
-
-      return res.json({
-        errors: { [field]: { code } }
-      });
+      req.flash('error', err.message);
+      return res.redirect('/auth/register')
     }
 
-    return res.json({});
-  })(req, res, next);
+    passport.authenticate('local')(req, res, function () {
+      return res.redirect('/');
+    });
+  });
 });
 
 router.get('/login', (req, res, next) => {
-  res.render('login', { title: 'Login' });
+  res.render('login', { title : 'Login', user : req.user, error : req.flash('error')});
 });
 
-router.post('/login', (req, res, next) => {
-  const validationErrors = validateSignInForm(req.body);
-
-  if (Object.keys(validationErrors).length > 0) {
-    return res.json({ errors: validationErrors });
-  }
-
-  return passport.authenticate('local-login', (error, token, user) => {
-    if (error !== null) {
-      return res.json({
-        errors: {
-          [error.code === 'INCORRECT_CREDENTIALS' ? 'password' : '']: error
-        }
-      });
+router.post('/login', passport.authenticate('local', { failureRedirect: '/auth/login', failureFlash: true }), (req, res, next) => {
+  req.session.save((err) => {
+    if (err) {
+        return next(err);
     }
+    res.redirect('/');
+  });
+});
 
-    return res.json({
-      payload: {
-        token,
-        user,
-      },
-    });
-  })(req, res, next);
+router.get('/logout', (req, res) => {
+  req.logout();
+  req.session.save((err) => {
+      if (err) {
+          return next(err);
+      }
+      res.redirect('/');
+  });
 });
 
 module.exports = router;

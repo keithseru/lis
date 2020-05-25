@@ -3,23 +3,27 @@
     <head>
         <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
         <meta charset="utf-8">
-        <title><%= title %> - Dynamaps</title>
+        <title><%= title %> | Dynamaps</title>
 
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
         <link rel="stylesheet" href="/css/styles.css">
     </head>
     <body>
         <header>
-            <nav class="navbar navbar-expand-lg navbar-light bg-light">
-                <a class="navbar-brand" href="/">DYNAMAPS</a>
+            <nav class="navbar navbar-expand-lg navbar-light bg-light custom">
+                <a class="navbar-brand" href="/">
+                  <img src="/img/logo.png" height="50" alt="" loading="lazy">
+                </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                   <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ml-auto">
+                      <% if (locals.user) { %> 
                       <li class="nav-item">
                         <a class="nav-link" href="/logout">Logout</a>
                       </li>
+                      <% } %>
                     </ul>
                 </div>
             </nav>
