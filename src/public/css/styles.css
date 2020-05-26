@@ -10,14 +10,26 @@ nav.custom {
 
 .map, .capture {
     height: calc(100vh - 136px);
-    margin-top: 15px;
-    margin-bottom: 15px;
     position: relative;
-    border-radius: 4px;
+    border-radius: 0px;
+    width: 100%;
 }
 
 .capture {
-    background-color: #f7f7f7;
+    background-color: rgb(50, 76, 146);
+    width: 100%;
+}
+
+.capture .card-header {
+    color: #fafafa;
+}
+
+.capture .card-header span:first-child {
+    margin-right: 15px;
+}
+
+.capture .card-header img {
+    height: 40px;
 }
 
 .login-container {

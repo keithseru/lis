@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import passport from 'passport';
+
 import User from '../models/user';
+import { isNotLoggedIn } from '../middleware/passport';
 
 const router = new Router();
 

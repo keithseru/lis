@@ -5,12 +5,13 @@ import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import path from 'path';
 import passport from 'passport';
-import flash from 'connect-flash';
+import flash from 'connect-flash'
+const LocalStrategy = require('passport-local').Strategy;
 
 import routes from './routes/index';
 import config from './config';
 import connect from './utils/mongoose';
-import { localPassport, serializer, deserializer } from './utils/passport';
+import User from './models/user'
 
 connect(config.dbUri);
 
@@ -34,9 +35,9 @@ app.use(passport.initialize());
 app.use(flash());
 app.use(passport.session());
 
-passport.use(localPassport);
-passport.serializeUser(serializer);
-passport.deserializeUser(deserializer);
+passport.use(new LocalStrategy(User.authenticate()));
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 app.use('/', routes);
 

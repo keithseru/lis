@@ -2,11 +2,12 @@ import express from 'express';
 import passport from 'passport';
 
 import authRoutes from './auth';
+import { isLoggedIn } from '../middleware/passport';
 import config from '../config';
 
 const router = express.Router();
 
-router.get('/', passport.authenticate('local', { failureRedirect: '/auth/login' }), (req, res) => {
+router.get('/', isLoggedIn, (req, res) => {
     res.render('home', { title: 'Home', user : req.user, mapKey: config.mapKey })
 });
 
