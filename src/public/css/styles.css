@@ -9,7 +9,7 @@ nav.custom {
 }
 
 .map, .capture {
-    height: calc(100vh - 136px);
+    min-height: calc(100vh - 136px);
     position: relative;
     border-radius: 0px;
     width: 100%;
@@ -30,6 +30,73 @@ nav.custom {
 
 .capture .card-header img {
     height: 40px;
+}
+
+.capture h2 {
+    height: 40px;
+    color: wheat;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.capture h3 {
+    font-size: 18px;
+    color: whitesmoke;
+}
+
+.capture hr {
+    height: 2px;
+}
+
+.capture .summary {
+    height: 70px;
+    background: #284fb7;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: inline-grid;
+    width: 32%;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.capture .summary h3 {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: #bd7c04;
+    text-transform: uppercase;
+}
+
+.capture .summary p {
+    color: white;
+    font-size: 1.4em;
+}
+
+.capture ul.list {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+}
+
+.capture ul.list li {
+    height: 40px;
+}
+
+.capture ul.list li h3{
+    display: inline-grid;
+    width: 50%;
+    font-size: 15px;
+    color: aquamarine;
+}
+
+.capture ul.list li p{
+    display: inline-grid;
+    text-align: right;
+    width: 48%;
+    font-size: 15px;
+    color: wheat;
+    font-weight: 600;
 }
 
 .login-container {
