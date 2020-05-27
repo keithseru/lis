@@ -1,6 +1,7 @@
 import mongoose from 'mongoose'
-const Schema = mongoose.Schema;
-const passportLocalMongoose = require('passport-local-mongoose');
+import passportLocalMongoose from 'passport-local-mongoose';
+
+const { Schema } = mongoose;
 
 const User = new Schema({
     name: String,

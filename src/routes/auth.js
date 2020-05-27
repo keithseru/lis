@@ -6,7 +6,7 @@ import { isNotLoggedIn } from '../middleware/passport';
 
 const router = new Router();
 
-router.get('/register', (req, res, next) => {
+router.get('/register', isNotLoggedIn, (req, res, next) => {
   res.render('register', { title : 'Register', error : req.flash('error') });
 });
 
@@ -21,13 +21,12 @@ router.post('/register', (req, res, next) => {
       return res.redirect('/auth/register')
     }
 
-    passport.authenticate('local')(req, res, function () {
-      return res.redirect('/');
-    });
+    req.flash('name', req.body.name);
+    return res.redirect('/auth/success');
   });
 });
 
-router.get('/login', (req, res, next) => {
+router.get('/login', isNotLoggedIn, (req, res, next) => {
   res.render('login', { title : 'Login', user : req.user, error : req.flash('error')});
 });
 
@@ -48,6 +47,12 @@ router.get('/logout', (req, res) => {
       }
       res.redirect('/');
   });
+});
+
+router.get('/success', (req, res, next) => {
+  const name = req.flash('name');
+  if(name.length === 0) return res.render('errors/404', { title : 'Not found' });
+  res.render('success', { title : 'Success', name });
 });
 
 module.exports = router;

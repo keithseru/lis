@@ -14,7 +14,7 @@ router.get('/', isLoggedIn, (req, res) => {
 router.use('/auth', authRoutes);
 
 router.use((req, res, next) => {
-    res.status(404).render('errors/404', {title: 'Not found'});
+    res.status(404).render('errors/404', { title : 'Not found' });
 });
 
 export default router;

@@ -1,0 +1,14 @@
+<%- include('templates/header') -%>
+<div class="row">
+    <%- include('templates/jumbo') -%> 
+    <div class="col-md-6">
+        <div class="login-container">
+            <center>
+                <h1>Welcome, <%- name -%> </h1>
+                <div class="alert alert-success">Thank you for registering with us. You can proceed to the login page to start using our services.</div>
+                <a href="/auth/login" class="btn btn-custom btn-primary">Go to login!</a>
+            </center>
+        </div>
+    </div>
+</div>
+<%- include('templates/footer') -%>
