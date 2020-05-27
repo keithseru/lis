@@ -24,6 +24,7 @@ export const createPasswordResetToken = async (req, res, next) => {
     const user = await User.findOne({ email: req.body.email });
     if(!user) {
         req.flash('error', 'No account with that email address exists!');
+        return res.redirect('/auth/recover');
     }
 
     let token =  await crypto.randomBytes(20).toString('hex');
@@ -31,14 +32,14 @@ export const createPasswordResetToken = async (req, res, next) => {
     user.resetPasswordExpires = Date.now() + 3600000;
     await user.save();
 
-    sendPasswordRecoveryMail(user, req.headers.host);
+    sendPasswordRecoveryMail(user, `${req.protocol}://${req.headers.host}`);
 
-    req.flash('success', true);
-    return res.redirect('/auth/recover');
+    req.flash('success', 'A recovery link has been sent to your email address. Follow the link to reset your password within an hour.');
+    res.redirect('/auth/recover');
 }
 
 export const checkPasswordResetToken = async (req, res, next) => {
-    const token = req.param.token;
+    const token = req.params.token;
     const user = await User.findOne({
         resetPasswordToken: token,
         resetPasswordExpires: { $gt: Date.now() }
@@ -46,21 +47,23 @@ export const checkPasswordResetToken = async (req, res, next) => {
 
     if(!user){
         req.flash('error', 'Password reset token is invalid or has expired.');
-        res.redirect('/auth/recover');
+        return res.redirect('/auth/recover');
     }
     res.render('reset', {
-        user: req.user
+        title: 'Reset Password',
+        user,
+        error: req.flash('error')
     });
 }
 
 export const resetPassword = async (req, res, next) => {
-    const token = req.param.token;
+    const token = req.params.token;
     const user = await User.findOne({
         resetPasswordToken: token,
         resetPasswordExpires: { $gt: Date.now() }
     });
 
-    if(req.body.password !== req.body.confirmation){
+    if(req.body.password !== req.body.confirm){
         req.flash('error', 'The confirmation password does not match with the first');
         return res.redirect(`/auth/reset/${token}`);
     }
@@ -71,6 +74,6 @@ export const resetPassword = async (req, res, next) => {
     user.resetPasswordToken = undefined;
 
     await user.save();
-    req.flash('succcess', 'Your password has been successfully reset. You can login with your new password.');
-    res.redirect('/auth/forgot');
+    req.flash('success', 'Your password has been successfully reset. You can login with your new password.');
+    res.redirect('/auth/recover');
 }

@@ -4,9 +4,7 @@ import config from '../config'
 
 export const sendEmail = async (from, to, subject, html) => {
     const transporter = nodemailer.createTransport({
-        host: config.mailHost,
-        port: config.mailPort,
-        secure: true,
+        service: 'SendGrid',
         auth: {
             user: config.mailUser,
             pass: config.mailPassword,

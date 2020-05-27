@@ -19,7 +19,7 @@ export const sendWelcomeMail = async (user) => {
 
 
 export const sendPasswordRecoveryMail = async (user, host) => {
-    const link = `${host}/auth/recover/${user.resetPasswordToken}`;
+    const link = `${host}/auth/reset/${user.resetPasswordToken}`;
     const body = await ejs.renderFile(
         path.join(__dirname, '..', 'views', 'emails', 'recover.ejs'),
         { name: user.name, link }
@@ -28,8 +28,7 @@ export const sendPasswordRecoveryMail = async (user, host) => {
     const mail = await sendEmail(
         'Dynamaps <info@dynamapsgeo.com>',
         user.email,
-        'Welcome to Dynamaps',
+        'Reset password',
         body
     );
-    console.log('mail', mail);
 }
