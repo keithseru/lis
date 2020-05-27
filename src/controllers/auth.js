@@ -32,7 +32,7 @@ export const createPasswordResetToken = async (req, res, next) => {
     user.resetPasswordExpires = Date.now() + 3600000;
     await user.save();
 
-    sendPasswordRecoveryMail(user, `${req.protocol}://${req.headers.host}`);
+    sendPasswordRecoveryMail(user, `${req.protocol}://${req.get('host')}`);
 
     req.flash('success', 'A recovery link has been sent to your email address. Follow the link to reset your password within an hour.');
     res.redirect('/auth/recover');
