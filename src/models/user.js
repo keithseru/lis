@@ -7,7 +7,13 @@ const User = new Schema({
     name: String,
     email: String,
     phone: String,
-    password: String
+    password: String,
+    isAdmin: {
+        type: Boolean,
+        default: false
+    },
+    resetPasswordToken: String,
+    resetPasswordExpires: Date
 });
 
 User.plugin(passportLocalMongoose, {

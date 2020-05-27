@@ -1,0 +1,40 @@
+<%- include('templates/header') -%>
+<div class="row">
+    <%- include('templates/jumbo') -%> 
+    <div class="col-md-6">
+        <div class="login-container">
+            <% if (locals.success && locals.success.length > 0) { %>
+                <div class="alert alert-success" role="alert">
+                A recovery link has been sent to your email address. Follow the link to reset your password within an hour.
+                </div>
+            <% } else { %>
+                <center>
+                    <h1>Forgot your password?</h1>
+                    <span>Enter your email below to reset your password. We shall email you a recovery link.</span>
+                    <br>
+                </center>
+                <% if (locals.error && locals.error.length > 0) { %>
+                    <div class="alert alert-danger" role="alert">
+                        <%- locals.error %> 
+                    </div>
+                <% } %>
+                <br><br>
+                <form class="form" method="POST">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input class="form-control" name="email" />
+                    </div>
+                    <div class="form-group">
+                        <center>
+                            <input type="submit" class="btn btn-primary" value="Reset Password" />
+                        </center>
+                    </div>
+                </form>
+            <% } %>
+            <p class="text-center">
+                <a href="/auth/login">Back to login</a>
+            </p>
+        </div>
+    </div>
+</div>
+<%- include('templates/footer') -%>

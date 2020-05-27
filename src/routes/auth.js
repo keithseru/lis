@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import passport from 'passport';
 
-import User from '../models/user';
 import { isNotLoggedIn } from '../middleware/passport';
+import { createPasswordResetToken, registerUser } from '../controllers/auth'
 
 const router = new Router();
 
@@ -10,27 +10,16 @@ router.get('/register', isNotLoggedIn, (req, res, next) => {
   res.render('register', { title : 'Register', error : req.flash('error') });
 });
 
-router.post('/register', (req, res, next) => {
-
-  User.register(new User({
-    name : req.body.name,
-    phone : req.body.phone,
-    email : req.body.email }), req.body.password, function(err, account) {
-    if (err) {
-      req.flash('error', err.message);
-      return res.redirect('/auth/register')
-    }
-
-    req.flash('name', req.body.name);
-    return res.redirect('/auth/success');
-  });
-});
+router.post('/register', registerUser);
 
 router.get('/login', isNotLoggedIn, (req, res, next) => {
   res.render('login', { title : 'Login', user : req.user, error : req.flash('error')});
 });
 
-router.post('/login', passport.authenticate('local', { failureRedirect: '/auth/login', failureFlash: true }), (req, res, next) => {
+router.post('/login', passport.authenticate(
+  'local',
+  { failureRedirect: '/auth/login',
+  failureFlash: true }), (req, res, next) => {
   req.session.save((err) => {
     if (err) {
         return next(err);
@@ -49,10 +38,21 @@ router.get('/logout', (req, res) => {
   });
 });
 
-router.get('/success', (req, res, next) => {
+router.get('/success', isNotLoggedIn, (req, res, next) => {
   const name = req.flash('name');
   if(name.length === 0) return res.render('errors/404', { title : 'Not found' });
   res.render('success', { title : 'Success', name });
 });
+
+
+router.get('/recover', isNotLoggedIn, (req, res, next) => {
+  res.render('recover', {
+    title : 'Forgot password',
+    success : req.flash('success'),
+    error : req.flash('error')
+  });
+});
+
+router.post('/recover', createPasswordResetToken);
 
 module.exports = router;
