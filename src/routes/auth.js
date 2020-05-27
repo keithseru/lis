@@ -2,7 +2,7 @@ import { Router } from 'express';
 import passport from 'passport';
 
 import { isNotLoggedIn } from '../middleware/passport';
-import { createPasswordResetToken, registerUser } from '../controllers/auth'
+import { registerUser, createPasswordResetToken, checkPasswordResetToken, resetPassword  } from '../controllers/auth'
 
 const router = new Router();
 
@@ -54,5 +54,9 @@ router.get('/recover', isNotLoggedIn, (req, res, next) => {
 });
 
 router.post('/recover', createPasswordResetToken);
+
+router.get('/reset/:token', isNotLoggedIn, checkPasswordResetToken);
+
+router.post('/reset/:token', isNotLoggedIn, resetPassword);
 
 module.exports = router;
