@@ -27,15 +27,15 @@
                         </div>
                         <ul class="list">
                             <li>
-                                <h3>Shape Length</h3>
+                                <h3>Plot Length</h3>
                                 <p id="shapeLength"></p>
                             </li>
                             <li>
-                                <h3>Shape Area</h3>
+                                <h3>Plot Area</h3>
                                 <p id="shapeArea"></p>
                             </li>
                             <li>
-                                <h3>Hectares</h3>
+                                <h3>Plot Hectares</h3>
                                 <p id="heactares"></p>
                             </li>
                         </ul>
@@ -60,8 +60,8 @@
     const geoSrc = `${window.location.origin}/data/dynamaps.geojson`;
     function initMap() {
         map = new google.maps.Map(document.getElementById('map'), {
-            zoom: 17,
-            center: { lat: 0.452666, lng: 32.618129},
+            zoom: 16,
+            center: { lat: 0.451206, lng: 32.617032},
             mapTypeId: 'satellite'
         });
 
@@ -78,8 +78,8 @@
 
         function setData(data){
             let name = data.getProperty('Name');
-            let plot = data.getProperty('PLOT_NUMBER');
-            let area = data.getProperty('AREA_ACRES');
+            let plot = data.getProperty('PLOT NUMBER');
+            let area = data.getProperty('AREA IN HECTARES');
             let shapeLength = data.getProperty('SHAPE_Length');
             let shapeArea = data.getProperty('SHAPE_Area');
             let heactares = data.getProperty('HECTARES');
@@ -87,6 +87,7 @@
             if(typeof(heactares) === 'number') heactares = heactares.toFixed(2);
             if(typeof(shapeArea) === 'number') shapeArea = shapeArea.toFixed(2);
             if(typeof(shapeLength) === 'number') shapeLength = shapeLength.toFixed(2);
+            if(typeof(heactares) === 'number') shapeLength = heactares.toFixed(2);
             document.getElementById('plotOwner').innerHTML = name;
             document.getElementById('summaryPlot').innerHTML = plot;
             document.getElementById('summaryArea').innerHTML = area;
