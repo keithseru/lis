@@ -1,8 +1,11 @@
-import mongoose from 'mongoose'
+import mongoose from 'mongoose';
 
 const { Schema } = mongoose;
 
 const MapData = new Schema({
+    title: {
+        type: String
+    },
     content: {
         type: String
     },
@@ -10,6 +13,8 @@ const MapData = new Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
     },
+},{
+    timestamps: true,
 });
 
 module.exports = mongoose.model('MapData', MapData);

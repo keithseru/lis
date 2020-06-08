@@ -1,4 +1,4 @@
-import mongoose from 'mongoose'
+import mongoose from 'mongoose';
 import passportLocalMongoose from 'passport-local-mongoose';
 
 const { Schema } = mongoose;
@@ -12,8 +12,16 @@ const User = new Schema({
         type: Boolean,
         default: false
     },
+    maps: [{
+        map: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'MapData',
+        }
+    }],
     resetPasswordToken: String,
-    resetPasswordExpires: Date
+    resetPasswordExpires: Date,
+}, {
+    timestamps: true,
 });
 
 User.plugin(passportLocalMongoose, {

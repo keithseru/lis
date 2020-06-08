@@ -1,0 +1,24 @@
+<%- include('../templates/header') -%>
+<div class="admin-content">
+    <h1>Maps</h1>
+    <div class="card">
+        <% if (maps) { %>
+        <table class="table table-striped">
+            <thead>
+                <th>Title</th>
+                <th>Created On</th>
+            </thead>
+        <% maps.forEach(map => { %>
+            <tr>
+                <td>
+                    <a href="/maps/<%- map._id %>"><%- map.title %></a>
+                </td>
+                <td><%- map.email %> </td>
+                <td><%- map.createdAt %> </td>
+            </tr>
+        <% }) %>
+        </table>
+        <% } %>
+    </div>
+</div>
+<%- include('../templates/footer') -%>
