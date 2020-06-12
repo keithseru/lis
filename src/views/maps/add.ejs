@@ -1,0 +1,49 @@
+<%- include('../templates/header') -%>
+<div class="admin-content">
+    <form method="POST" action="/maps/" />
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label>Client</label>
+                    <select class="form-control" name="client">
+                        <% users.forEach(client => { %>
+                            <option value="<%- client._id %>"><%- client.name %> </option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Name/Location</label>
+                    <input placeholder="e.g Sseta, Mukono" class="form-control" name="title" type="text" required/>
+                </div>
+                <div class="form-group">
+                    <label>Default Zoom</label>
+                    <input class="form-control" name="zoom" value="16" type="number" required/>
+                </div>
+                <div class="form-group">
+                    <label>Center</label>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input placeholder="Latitude" class="form-control" name="lat" type="number" min="-90" max="90" step="0.0000001" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <input placeholder="Longitude" class="form-control" name="lon" type="number" min="-180" max="180" step="0.0000001" required/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="form-group">
+                    <label>GeoJSON</label>
+                    <div class="editor">
+                        <div id="editor"></div>
+                    </div>
+                    <input type="hidden" name="content" id="content" required/>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-sm btn-primary" type="submit">Add Map</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<%- include('../templates/footer') -%>

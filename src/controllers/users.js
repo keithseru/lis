@@ -1,6 +1,26 @@
 import User from '../models/user';
 
 export const getUsers = async (req, res, next) => {
-    const users = await User.find({});
+    const query = 
+    (req.user.role === "admin") ? {role: "client"} : {role: "user", createdBy: req.user.id};
+    const users = await User.find(query);
     res.render('users', { title: 'Users', user: req.user, users});
+}
+
+export const addUser = async (req, res, next) => {
+    try{
+        const role = (req.user.role === "admin") ? "client" : "user";
+        const user = new User({
+            name : req.body.name,
+            phone : req.body.phone,
+            email : req.body.email,
+            role,
+            createdBy : req.user.id });
+        await user.setPassword(req.body.password);
+        await user.save();
+        res.redirect('/');
+    }catch(e){
+        console.log(e)
+        res.redirect('/');
+    }
 }

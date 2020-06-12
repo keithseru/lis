@@ -27,10 +27,6 @@
                         </div>
                         <ul class="list">
                             <li>
-                                <h3>Plot Length</h3>
-                                <p id="shapeLength"></p>
-                            </li>
-                            <li>
                                 <h3>Plot Area</h3>
                                 <p id="shapeArea"></p>
                             </li>
@@ -53,52 +49,7 @@
     </div>
 </div>
 
-<script>
-    let map;
-    //const src = 'https://developers.google.com/maps/documentation/javascript/examples/kml/westcampus.kml';
-    const src = 'https://app.fundi.dev/static/sample.kml';
-    const geoSrc = `${window.location.origin}/data/dynamaps.geojson`;
-    function initMap() {
-        map = new google.maps.Map(document.getElementById('map'), {
-            zoom: 16,
-            center: { lat: 0.451206, lng: 32.617032},
-            mapTypeId: 'satellite'
-        });
-
-        map.data.loadGeoJson(geoSrc);
-
-        map.data.setStyle({
-            fillColor: 'red',
-            strokeWeight: 1
-        });
-
-        map.data.addListener('click', function(event) {
-            setData(event.feature);
-        });
-
-        function setData(data){
-            let name = data.getProperty('Name');
-            let plot = data.getProperty('PLOT NUMBER');
-            let area = data.getProperty('AREA IN HECTARES');
-            let shapeLength = data.getProperty('SHAPE_Length');
-            let shapeArea = data.getProperty('SHAPE_Area');
-            let heactares = data.getProperty('HECTARES');
-            if(typeof(area) === 'number') area = area.toFixed(2);
-            if(typeof(heactares) === 'number') heactares = heactares.toFixed(2);
-            if(typeof(shapeArea) === 'number') shapeArea = shapeArea.toFixed(2);
-            if(typeof(shapeLength) === 'number') shapeLength = shapeLength.toFixed(2);
-            if(typeof(heactares) === 'number') shapeLength = heactares.toFixed(2);
-            document.getElementById('plotOwner').innerHTML = name;
-            document.getElementById('summaryPlot').innerHTML = plot;
-            document.getElementById('summaryArea').innerHTML = area;
-            document.getElementById('shapeLength').innerHTML = shapeLength;
-            document.getElementById('shapeArea').innerHTML = shapeArea;
-            document.getElementById('heactares').innerHTML = heactares;
-            //document.getElementById('summaryPlot').innerHTML = data.getProperty('AREA_ACRES');
-        }
-
-    }
-</script>
+<script src="/js/maps.js"></script>
 <script async defer
     src="https://maps.googleapis.com/maps/api/js?key=<%= mapKey %> &callback=initMap">
     </script>

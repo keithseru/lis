@@ -1,0 +1,39 @@
+<div class="card">
+    <div class="card-header clearfix">
+        <div class="float-left">
+            <strong>Clients</strong>
+        </div>
+        <div class="float-right">
+            <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addClientModal">
+                <i class="fa fa-plus-circle"></i> Add Client
+            </button>
+        </div>
+    </div>
+    <% if (users.length == 0){ %>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                You do not have any clients yet, get started by adding a client!
+            </div>
+        </div>
+    <% } else { %> 
+    <table class="table table-striped">
+        <thead>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+        </thead>
+    <% users.forEach(user => { %>
+        <tr>
+            <td>
+                <a href="/users/<%- user._id %>"><%- user.name %></a>
+            </td>
+            <td><%- user.email %> </td>
+            <td><%- user.phone %> </td>
+            <td><%- user.role %> </td>
+        </tr>
+    <% }) %>
+    </table>
+    <% } %>
+    <div class="card-footer"></div>
+</div>

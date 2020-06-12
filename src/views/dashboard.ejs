@@ -1,0 +1,14 @@
+<%- include('templates/header') -%>
+<div class="admin-content">
+    <div class="row">
+        <div class="col-md-8">
+            <%- include('dashboard/clients') %>
+        </div>
+        <div class="col-md-4">
+            <%- include('dashboard/maps') %>
+        </div>
+    </div>
+</div>
+<%- include('modals/addClient') -%>
+<%- include('modals/addMap') -%>
+<%- include('templates/footer') -%>

@@ -7,7 +7,7 @@
                 <th>Name</th>
                 <th>Email</th>
                 <th>Phone</th>
-                <th>Registered On</th>
+                <th>Created On</th>
                 <th>Role</th>
                 <th>Maps</th>
             </thead>
@@ -19,13 +19,7 @@
                 <td><%- user.email %> </td>
                 <td><%- user.phone %> </td>
                 <td><%- user.createdAt %> </td>
-                <td>
-                    <% if (user.isAdmin) { %>
-                    Admin
-                    <% } else { %>
-                    User
-                    <% } %>
-                </td>
+                <td><%- user.role %> </td>
                 <td>
                     <a href="/users/<%- user._id %>/maps"><%- user.maps.length %> </a>
                 </td>

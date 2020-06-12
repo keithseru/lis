@@ -11,7 +11,19 @@ export const isNotLoggedIn = (req, res, next) => {
 }
 
 export const isAdmin = (req, res, next) => {
-    if(req.user.isAdmin) return next();
+    if(req.user.role === "admin") return next();
+
+    return res.status(401).render('errors/unauthorized', { title: 'Unauthorised', user: req.user });
+}
+
+export const isClient = (req, res, next) => {
+    if(req.user.role === "client") return next();
+
+    return res.status(401).render('errors/unauthorized', { title: 'Unauthorised', user: req.user });
+}
+
+export const isUser = (req, res, next) => {
+    if(req.user.role === "user") return next();
 
     return res.status(401).render('errors/unauthorized', { title: 'Unauthorised', user: req.user });
 }

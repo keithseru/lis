@@ -1,0 +1,61 @@
+<%- include('../templates/header') -%>
+<div class="row">
+    <div class="col-md-3">
+        <div class="row">
+            <div class="capture card">
+                <div class="card-header">
+                    <span><img src="/img/user.png" /></span>
+                    <span><b><%- user.name -%></b></span>
+                </div>
+                <div class="card-body" id="capture">
+                    <h1 class="location"><%- map.title %> </h1>
+                    <div class="wrapper">
+                        <h2 class="owner" id="plotOwner"></h2>
+                        <div>
+                            <div class="summary">
+                                <h3>Plot</h3>
+                                <p id="summaryPlot"></p>
+                            </div>
+                            <div class="summary">
+                                <h3>Area(Acres)</h3>
+                                <p id="summaryArea"></p>
+                            </div>
+                            <div class="summary">
+                                <h3>Rate/Acre</h3>
+                                <p id="summaryRate"></p>
+                            </div>
+                        </div>
+                        <ul class="list">
+                            <li>
+                                <h3>Plot Area</h3>
+                                <p id="shapeArea"></p>
+                            </li>
+                            <li>
+                                <h3>Plot Hectares</h3>
+                                <p id="heactares"></p>
+                            </li>
+                        </ul>
+                        <hr>
+                        <h3>History</h3>
+                    </div>
+                    <br>
+                    <div>
+                        <button class="btn btn-block btn-warning">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="row">
+            <div class="map" id="map" data-map="<%- map._id %>" data-zoom="<%- map.zoom %>"
+                 data-lat="<%- map.center.coordinates[0] %>" data-lon="<%- map.center.coordinates[1] %>"></div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/maps.js"></script>
+<script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=<%= mapKey %> &callback=initMap">
+    </script>
+<%- include('../templates/footer') -%>

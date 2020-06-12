@@ -32,14 +32,14 @@
                         <a class="nav-link" href="#">Contact</a>
                       </li>
                       <% if (locals.user) { %> 
-                        <% if (locals.user.isAdmin) { %> 
+                        <% if (locals.user.role === "admin") { %> 
                           <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                               Admin
                             </a>
                             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                               <a class="dropdown-item" href="/users">Users</a>
-                              <a class="dropdown-item" href="/data">Map Data</a>
+                              <a class="dropdown-item" href="/maps">Maps</a>
                               <div class="dropdown-divider"></div>
                               <a class="dropdown-item" href="/auth/logout">Logout</a>
                             </div>
