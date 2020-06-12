@@ -4,5 +4,9 @@
       "useBuiltIns": "usage",
       "corejs": 3,
     }]
+  ],
+  "ignore": [
+    "node_modules",
+    "src/public/"
   ]
 }
