@@ -39,6 +39,10 @@ const User = new Schema({
 
 User.plugin(passportLocalMongoose, {
     usernameField: 'email',
+    findByUsername: function(model, queryParameters) {
+        queryParameters.status = 'active';
+        return model.findOne(queryParameters);
+    },
     errorMessages : { UserExistsError : 'A user with the given email is already registered.' }
 });
 

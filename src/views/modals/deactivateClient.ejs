@@ -1,0 +1,21 @@
+<div class="modal fade" id="deactivateClientModal<%- user._id %>" tabindex="-1" role="dialog" 
+aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="/users/<%- user._id %>/edit" />
+                <div class="modal-body">
+                    <input type="hidden" name="status" value="<%- user.status == 'active' ? 'inactive' : 'active' -%>" />
+                    <div class="alert alert-warning">
+                        Are you sure you want to <%- user.status == 'active' ? 'deactivate' : 'activate' -%> this client's account?.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-secondary" 
+                    data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

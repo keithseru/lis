@@ -24,7 +24,28 @@ export const addUser = async (req, res, next) => {
         await user.setPassword(req.body.password);
         await user.save();
         res.redirect('/');
-    }catch(e){
+    }catch(err){
+        req.flash('error', err.message);
+        res.redirect('/');
+    }
+}
+
+export const updateUser = async (req, res, next) => {
+    try{
+        const user = await User.findById(req.params.user);
+
+        if(!user){
+            req.flash('error', 'Unidentified user ID in request');
+            return res.redirect('/');
+        }
+
+        await User.findOneAndUpdate(
+            { _id: req.params.user },
+            { $set: req.body },
+        );
+
+        res.redirect('/');
+    }catch(err){
         req.flash('error', err.message);
         res.redirect('/');
     }
