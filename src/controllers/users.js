@@ -9,6 +9,11 @@ export const getUsers = async (req, res, next) => {
 
 export const addUser = async (req, res, next) => {
     try{
+        const userExists = await User.findOne({email:req.body.email});
+        if(userExists){
+            req.flash('error', 'A user with this email already exists.');
+            return res.redirect('/');
+        }
         const role = (req.user.role === "admin") ? "client" : "user";
         const user = new User({
             name : req.body.name,
@@ -20,7 +25,7 @@ export const addUser = async (req, res, next) => {
         await user.save();
         res.redirect('/');
     }catch(e){
-        console.log(e)
+        req.flash('error', err.message);
         res.redirect('/');
     }
 }

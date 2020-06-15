@@ -21,7 +21,7 @@
             <th>Name</th>
             <th>Email</th>
             <th>Phone</th>
-            <th>Role</th>
+            <th>Status</th>
         </thead>
     <% users.forEach(user => { %>
         <tr>
@@ -30,7 +30,8 @@
             </td>
             <td><%- user.email %> </td>
             <td><%- user.phone %> </td>
-            <td><%- user.role %> </td>
+            <td><%- user.status %> </td>
+            <td><button class="btn btn-sm btn-secondary">...</button></td>
         </tr>
     <% }) %>
     </table>

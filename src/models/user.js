@@ -19,6 +19,10 @@ const User = new Schema({
     role: {
         type: String
     },
+    status: {
+        type: String,
+        default: "active"
+    },
     maps: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'MapData',
