@@ -4,8 +4,10 @@
             <strong>Maps</strong>
         </div>
         <div class="float-right">
+            <% if (users.length > 0 && locals.user.role === "client"){ %>
             <a href="/maps/add" class="btn btn-sm btn-primary">
                 <i class="fa fa-plus-circle"></i> Add Map</a>
+            <% } %>
         </div>
     </div>
     <% if (maps.length == 0){ %>

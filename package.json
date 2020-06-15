@@ -1,7 +1,7 @@
 {
-  "name": "dynamaps",
+  "name": "orbimaps",
   "version": "1.0.0",
-  "description": "Dynamic KML management platform",
+  "description": "Dynamic map management platform",
   "keywords": [
     "express",
     "passport",
