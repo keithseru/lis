@@ -22,6 +22,7 @@
         <thead>
             <th>Title</th>
             <th>Owner</th>
+            <th width="85px"></th>
         </thead>
     <% maps.forEach(map => { %>
         <tr>
@@ -29,6 +30,26 @@
                 <a href="/maps/<%- map._id %>"><%- map.title %></a>
             </td>
             <td><%- map.owner.name %> </td>
+            <td>
+                <div class="dropdown">
+                    <a class="btn btn-info btn-sm dropdown-toggle" href="#" role="button" id="dropdownMenuLink" 
+                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                      Options
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                        <a class="dropdown-item" href="/maps/<%- map._id %>">
+                            <i class="fa fa-eye"></i> View</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="/maps/<%- map._id %>/edit">
+                            <i class="fa fa-edit"></i> Edit</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" data-toggle="modal" href="#"
+                        data-target="#deleteMapModal<%- map._id %>">
+                            <i class="fa fa-trash"></i> Delete</a>
+                    </div>
+                  </div>
+                  <%- include('../modals/deleteMap', { map }) -%>
+            </td>
         </tr>
     <% }) %>
     <% } %>

@@ -1,0 +1,14 @@
+<% if (locals.error && locals.error.length > 0) { %>
+    <div class="col-md-12">
+        <div class="alert alert-danger" role="alert">
+            <%- locals.error %> 
+        </div>
+    </div>
+<% } %>
+<% if (locals.success && locals.success.length > 0) { %>
+    <div class="col-md-12">
+        <div class="alert alert-success" role="alert">
+            <%- locals.success %> 
+        </div>
+    </div>
+<% } %>

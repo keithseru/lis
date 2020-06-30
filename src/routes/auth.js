@@ -16,15 +16,17 @@ router.get('/login', isNotLoggedIn, (req, res, next) => {
   res.render('login', { title : 'Login', user : req.user, error : req.flash('error')});
 });
 
-router.post('/login', passport.authenticate(
-  'local',
-  { failureRedirect: '/auth/login',
-  failureFlash: true }), (req, res, next) => {
+router.post('/login', 
+passport.authenticate('local',{ failureRedirect: '/auth/login',failureFlash: true }), 
+(req, res, next) => {
   req.session.save((err) => {
     if (err) {
         return next(err);
     }
-    res.redirect('/');
+    
+    if(req.query.r) return res.redirect(req.query.r);
+    
+    return res.redirect('/dashboard');
   });
 });
 
@@ -34,7 +36,7 @@ router.get('/logout', (req, res) => {
       if (err) {
           return next(err);
       }
-      res.redirect('/');
+      res.redirect('/dashboard');
   });
 });
 

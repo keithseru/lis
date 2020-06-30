@@ -1,0 +1,25 @@
+<div class="modal fade" id="deleteUserModal<%- curr_user._id %>" tabindex="-1" role="dialog" 
+aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="/users/<%- curr_user._id %>/delete" />
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        Deleting this user will result in loss of all data related to the user account 
+                        including maps. This process is irreversible. Are you sure you want to continue?
+                    </div>
+                </div>
+                <div class="modal-footer clearfix">
+                    <div class="float-left">
+                        <button type="button" class="btn btn-sm btn-secondary" 
+                        data-dismiss="modal">Cancel</button>
+                    </div>
+                    <div class="float-right">
+                        <button type="submit" class="btn btn-sm btn-primary">
+                        Delete User</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

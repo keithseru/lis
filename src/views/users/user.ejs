@@ -1,0 +1,151 @@
+<%- include('../templates/header') -%>
+<div class="admin-content">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Name:</strong> <%- curr_user.name %> </li>
+                    <li class="list-group-item"><strong>Email:</strong> <%- curr_user.email %> </li>
+                    <li class="list-group-item"><strong>Phone:</strong> <%- curr_user.phone %> </li>
+                    <li class="list-group-item"><strong>Status:</strong> <%- curr_user.status %> </li>
+                    <li class="list-group-item"><strong>Registered On:</strong> 
+                        <%- curr_user.createdAt.toLocaleString() %> </li>
+                    <li class="list-group-item"><strong>Last Updated:</strong> 
+                        <%- curr_user.updatedAt.toLocaleString() %> </li>
+                  </ul>
+                  <div class="card-footer">
+                      <div class="clearfix">
+                          <div class="float-left">
+                              <a href="#" class="btn btn-sm btn-primary">
+                                  <i class="fa fa-edit"></i> Edit User</a>
+                          </div>
+                          <div class="float-right">
+                            <a href="#" class="btn btn-sm btn-danger" data-toggle="modal"
+                            data-target="#deleteUserModal<%- curr_user._id %>">
+                                <i class="fa fa-trash"></i> Delete User</a>
+                            <%- include('../modals/deleteUser', { curr_user }) -%>
+                        </div>
+                      </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <% if(curr_user.role == 'client'){ %>
+                <div class="card">
+                    <div class="card-header clearfix">
+                        <div class="float-left">
+                            <strong>Clients</strong>
+                        </div>
+                        <div class="float-right">
+                            <% if (locals.user.role === "client"){ %>
+                            <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addClientModal">
+                                <i class="fa fa-plus-circle"></i> Add Client
+                            </button>
+                            <% } %> 
+                        </div>
+                    </div>
+                    <% if (users.length == 0){ %>
+                        <div class="card-body">
+                            <div class="alert alert-warning">
+                                User does not have any clients yet!
+                            </div>
+                        </div>
+                    <% } else { %> 
+                    <table class="table table-striped">
+                        <thead>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th></th>
+                        </thead>
+                    <% users.forEach(user => { %>
+                        <tr>
+                            <td>
+                                <a href="/users/<%- user._id %>"><%- user.name %></a>
+                            </td>
+                            <td><%- user.email %> </td>
+                            <td><%- user.phone %> </td>
+                            <td class="text-capitalize text-<%- user.status == 'active' ? 'success' : 'danger' -%>">
+                                <%- user.status %> </td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" data-toggle="modal" 
+                                data-target="#deactivateClientModal<%- user._id %>">
+                                <%- user.status == 'active' ? 'Deactivate' : 'Activate' -%>
+                                </button>
+                                <%- include('../modals/deactivateClient', { user: user }) -%>
+                            </td>
+                        </tr>
+                    <% }) %>
+                    </table>
+                    <% } %>
+                    <div class="card-footer"></div>
+                </div>
+                <br>
+            <% } %>
+            <div class="card">
+                <div class="card-header clearfix">
+                    <div class="float-left">
+                        <strong>Maps</strong>
+                    </div>
+                    <div class="float-right">
+                        <% if (locals.user.role === "client"){ %>
+                        <a href="/maps/add" class="btn btn-sm btn-primary">
+                            <i class="fa fa-plus-circle"></i> Add Map</a>
+                        <% } %>
+                    </div>
+                </div>
+                <% if (maps.length == 0){ %>
+                    <div class="card-body">
+                        <div class="alert alert-warning">
+                            User does not have any maps yet.
+                        </div>
+                    </div>
+                <% } else { %> 
+                <table class="table table-striped">
+                    <thead>
+                        <th>Title</th>
+                        <th>Owner</th>
+                        <th>Zoom</th>
+                        <th>Center</th>
+                        <th width="85px"></th>
+                    </thead>
+                <% maps.forEach(map => { %>
+                    <tr>
+                        <td>
+                            <a href="/maps/<%- map._id %>"><%- map.title %></a>
+                        </td>
+                        <td><%- map.owner.name %> </td>
+                        <td><%- map.zoom %> </td>
+                        <td><%- `${map.center.coordinates[0]},${map.center.coordinates[0]}` %> </td>
+                        <td>
+                            <div class="dropdown">
+                                <a class="btn btn-info btn-sm dropdown-toggle" href="#" role="button" id="dropdownMenuLink" 
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                  Options
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                                    <a class="dropdown-item" href="/maps/<%- map._id %>">
+                                        <i class="fa fa-eye"></i> View</a>
+                                    <% if(user.role == 'client'){ %> 
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item" href="/maps/<%- map._id %>/edit">
+                                            <i class="fa fa-edit"></i> Edit</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item" data-toggle="modal" href="#"
+                                        data-target="#deleteMapModal<%- map._id %>">
+                                            <i class="fa fa-trash"></i> Delete</a>
+                                    <% } %> 
+                                </div>
+                              </div>
+                              <%- include('../modals/deleteMap', { map }) -%>
+                        </td>
+                    </tr>
+                <% }) %>
+                <% } %>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../templates/footer') -%>

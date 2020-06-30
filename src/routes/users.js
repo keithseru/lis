@@ -1,17 +1,21 @@
 import { Router } from 'express';
 
 import { isLoggedIn, isAdmin } from '../middleware/passport';
-import { getUsers, addUser, updateUser  } from '../controllers/users';
+import { getUsers, getUser, addUser, updateUser, deleteUser  } from '../controllers/users';
 import { getUserMaps } from '../controllers/maps';
 
 const router = new Router();
 
-router.get('/', isLoggedIn, isAdmin, getUsers);
+router.get('/', isAdmin, getUsers);
 
-router.post('/', isLoggedIn, addUser);
+router.post('/', addUser);
 
-router.post('/:user/edit', isLoggedIn, updateUser);
+router.get('/:user', getUser);
 
-router.get('/:user/maps', isLoggedIn, isAdmin, getUserMaps);
+router.post('/:user/edit', updateUser);
+
+router.post('/:user/delete', deleteUser);
+
+router.get('/:user/maps', isAdmin, getUserMaps);
 
 module.exports = router;
