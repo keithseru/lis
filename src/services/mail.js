@@ -10,7 +10,7 @@ export const sendWelcomeMail = async (user) => {
     );
 
     await sendEmail(
-        'Dynamaps <info@dynamapsgeo.com>',
+        'Dynamaps <info@orbimaps.com>',
         user.email,
         'Welcome to Dynamaps',
         body
@@ -26,7 +26,7 @@ export const sendPasswordRecoveryMail = async (user, host) => {
     );
 
     const mail = await sendEmail(
-        'Dynamaps <info@dynamapsgeo.com>',
+        'Dynamaps <info@orbimaps.com>',
         user.email,
         'Reset password',
         body
