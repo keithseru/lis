@@ -2,6 +2,7 @@ import crypto from 'crypto';
 
 import User from '../models/user';
 import { sendPasswordRecoveryMail, sendWelcomeMail } from '../services/mail';
+import config from '../config';
 
 export const registerUser = async (req, res, next) => {
     User.register(new User({
@@ -32,7 +33,7 @@ export const createPasswordResetToken = async (req, res, next) => {
     user.resetPasswordExpires = Date.now() + 3600000;
     await user.save();
 
-    sendPasswordRecoveryMail(user, `${req.protocol}://${req.get('host')}`);
+    sendPasswordRecoveryMail(user, config.hostUri);
 
     req.flash('success', 'A recovery link has been sent to your email address. Follow the link to reset your password within an hour.');
     res.redirect('/auth/recover');
