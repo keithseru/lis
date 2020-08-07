@@ -1,13 +1,12 @@
 {
   "name": "orbimaps",
   "version": "1.0.0",
+  "author": "Frank Odongkara <fodongkara@gmail.com>",
   "description": "Dynamic map management platform",
   "keywords": [
-    "express",
-    "passport",
-    "mongoose",
-    "es6",
-    "boilerplate"
+    "orbimaps",
+    "map",
+    "geojson"
   ],
   "repository": {
     "type": "git",
@@ -22,8 +21,6 @@
     "build": "babel src -d lib --copy-files",
     "start:dev": "nodemon --exec babel-node --use_strict ./src/index.js"
   },
-  "author": "Frank Odongkara <fodongkara@gmail.com>",
-  "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.17.2",
