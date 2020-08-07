@@ -7,6 +7,7 @@ import { isLoggedIn } from '../middleware/passport';
 const router = express.Router();
 
 router.get('/', isLoggedIn, async (req, res) => {
+    console.log(req.user);
     if (req.user.role == "admin") {
         const users = await User.find({role: 'client'});
         const maps = await MapData.find({}).populate('owner');

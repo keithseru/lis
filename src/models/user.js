@@ -17,7 +17,8 @@ const User = new Schema({
         type: String
     },
     role: {
-        type: String
+        type: String,
+        default: "user"
     },
     status: {
         type: String,
