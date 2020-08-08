@@ -1,3 +1,7 @@
+body {
+    height: auto;
+}
+
 nav.custom {
     /* padding-top: 1.2rem; */
     /* padding-bottom: 1.1rem; */
@@ -6,6 +10,7 @@ nav.custom {
 
 .main-content {
     position: relative;
+    margin-top: 90px;
 }
 
 .map, .capture {
@@ -114,7 +119,7 @@ nav.custom {
 }
 
 .login-container {
-    padding: 50px 100px;
+    padding: 50px 100px 0;
 }
 
 .login-container h1 {
@@ -143,7 +148,7 @@ nav.custom {
 }
 
 .login-jumbo {
-    height: 86vh;
+    height: 85vh;
     /* background-color: darkblue; */
     /* margin-left: -15px; */
     background-image: url(../img/background.svg);
@@ -186,12 +191,7 @@ footer {
     padding-top: 8px;
     background-color: #f7f7f7;
     border-top: solid 1px #dddddd;
-}
-
-@media screen and (max-width: 600px) {
-    .login-container {
-        padding: 50px 40px;
-    }
+    display: none;
 }
 
 #editor{
@@ -203,4 +203,14 @@ footer {
 .card-header{
     background-color: #171b25;
     color: #e5e7f0;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-top: 70px;
+    }
+
+    .login-container {
+        padding: 50px 40px;
+    }
 }

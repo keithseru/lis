@@ -12,7 +12,7 @@ import { isLoggedIn } from '../middleware/passport';
 const router = express.Router();
 
 router.get('/', async (req, res, next) => {
-    res.render('index', { title: 'Home', user: req.user });
+    res.render('index', { title: 'Home', home: true, user: req.user });
 });
 
 router.use('/dashboard', isLoggedIn, dashboardRoutes)
