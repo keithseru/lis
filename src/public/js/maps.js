@@ -23,6 +23,7 @@ function initMap() {
     });
 
     function setData(data){
+        console.log(data);
         let name = data.getProperty('Name');
         let plot = data.getProperty('PLOT NUMBER');
         let area = data.getProperty('AREA IN HECTARES');
@@ -37,8 +38,11 @@ function initMap() {
         if(typeof(shapeLength) === 'number') shapeLength = shapeLength.toFixed(2);
         if(typeof(heactares) === 'number') shapeLength = heactares.toFixed(2);
         document.getElementById('plotOwner').innerHTML = name;
+        document.getElementById('plotOwnerReport').innerHTML = name;
         document.getElementById('summaryPlot').innerHTML = plot;
+        document.getElementById('summaryPlotReport').innerHTML = plot;
         document.getElementById('summaryArea').innerHTML = area;
+        document.getElementById('summaryAreaReport').innerHTML = area;
         document.getElementById('shapeLength').innerHTML = shapeLength;
         document.getElementById('shapeArea').innerHTML = shapeArea;
         document.getElementById('heactares').innerHTML = heactares;

@@ -214,3 +214,48 @@ footer {
         padding: 50px 40px;
     }
 }
+
+.report {
+    background-color: #ffffff;
+    border: solid 1px #ffffff;
+}
+
+.report .title {
+    color: #171b25;
+    text-align: center;
+    font-weight: 600;
+    padding-top: 10px;
+    padding-bottom: 15px;
+}
+
+.report .content-title {
+    border: solid 1px #171b25;
+    border-bottom: none;
+    text-align: center;
+}
+
+.report .content-title td {
+    width: 25%;
+    border-right: solid 1px #171b25;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.report .content-title td:last-child {
+    border-right: none;
+    background-color: blue;
+    border-bottom: solid 1px #171b25;
+}
+
+.report .content-body {
+    border: solid 1px #171b25;
+    border-top: none;
+    height: 50px;
+}
+
+.report .content-body td {
+    border-right: solid 1px #171b25;
+    text-align: center;
+    width: 25%;
+    font-size: 18px;
+}
