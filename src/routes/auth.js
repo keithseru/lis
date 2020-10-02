@@ -6,8 +6,8 @@ import { registerUser, createPasswordResetToken, checkPasswordResetToken, resetP
 
 const router = new Router();
 
-router.get('/register', isNotLoggedIn, (req, res, next) => {
-  res.render('register', { title : 'Register', error : req.flash('error') });
+router.get('/signup', isNotLoggedIn, (req, res, next) => {
+  res.render('signup', { title : 'Signup', error : req.flash('error') });
 });
 
 router.post('/register', registerUser);

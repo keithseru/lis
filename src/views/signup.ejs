@@ -1,0 +1,42 @@
+<%- include('templates/header') -%>
+<div class="row"> 
+    <div class="col-md-6 offset-md-3">
+        <div class="signup-container">
+            <center>
+                <h1>Signup for Orbimaps</h1>
+                <p>Fill the form below and we shall reach out to you shortly.</p>
+            </center>
+            <% if (locals.error && locals.error.length > 0) { %>
+                <div class="alert alert-danger" role="alert">
+                    <%- locals.error %> 
+                </div>
+            <% } %>
+            <form class="form" method="POST">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input class="form-control" name="name" />
+                </div>
+                <div class="row">
+                    <div class="form-group col-6">
+                        <label>Email</label>
+                        <input class="form-control" name="email" />
+                    </div>
+                    <div class="form-group col-6">
+                        <label>Phone</label>
+                        <input class="form-control" name="phone" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>How do you plan to use Orbimaps?</label>
+                    <textarea class="form-control" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <center>
+                        <input type="submit" class="btn-solid-reg" value="Sign me up!" />
+                    </center>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<%- include('templates/footer') -%>
