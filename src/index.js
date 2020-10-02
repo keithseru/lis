@@ -30,7 +30,7 @@ app.use(require('express-session')({
     resave: false,
     saveUninitialized: false
 }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1d' }));
 app.use(passport.initialize());
 app.use(flash());
 app.use(passport.session());
